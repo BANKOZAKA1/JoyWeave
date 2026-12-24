@@ -90,6 +90,7 @@ class UdpTransport(
     private val stateLock = Any()
     private val motion = MotionMix()
     private val physical = ControllerMix()
+    internal val probe = Probe(address)
     internal fun controller(change: ControllerMix.() -> Unit) {
         synchronized(stateLock) { physical.change() }
     }
@@ -128,6 +129,7 @@ class UdpTransport(
     fun start() {
         if (running) return
         running = true
+        probe.start()
 
         receiverThread = Thread(::receiveLoop, "droidoss-recv").apply {
             isDaemon = true
@@ -150,6 +152,7 @@ class UdpTransport(
      * left it.
      */
     fun stop() {
+        probe.close()
         if (!running) return
         running = false
 
@@ -345,6 +348,7 @@ class UdpTransport(
         const val JOIN_TIMEOUT_MS = 50L
     }
 }
+
 
 
 

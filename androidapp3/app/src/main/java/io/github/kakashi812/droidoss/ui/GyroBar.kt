@@ -54,7 +54,10 @@ internal fun GyroBar(link: UdpTransport, modifier: Modifier) {
                         Surface.ROTATION_270 -> a
                         else -> b
                     }
-                    link.gyro(false,axis(-yaw,2f/scale,0.025f),axis(pitch,2f/scale,0.025f))
+                    val gx = axis(-yaw,2f/scale,0.025f)
+                    val gy = axis(pitch,2f/scale,0.025f)
+                    link.gyro(false,gx,gy)
+                    link.probe.sample(gx,gy,e.timestamp)
                 }
             }
         }
@@ -87,3 +90,4 @@ internal fun GyroBar(link: UdpTransport, modifier: Modifier) {
         }
     }
 }
+

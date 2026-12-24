@@ -50,6 +50,7 @@ internal class PhysicalPad(val manager: InputManager) : InputManager.InputDevice
             else -> return false
         }
         if (!claim(e.deviceId,target)) return false
+        if (e.keyCode == KEYCODE_BUTTON_A && e.action == KeyEvent.ACTION_DOWN && e.repeatCount == 0) target.probe.button(e.eventTime)
         val pressed = e.action == KeyEvent.ACTION_DOWN && !e.isCanceled
         target.controller {
             when(e.keyCode) {
@@ -87,3 +88,4 @@ internal class PhysicalPad(val manager: InputManager) : InputManager.InputDevice
         return true
     }
 }
+

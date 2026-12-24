@@ -1,3 +1,8 @@
+# droidOSS Test
+
+Build the Android app on this branch using the commands below. Run the standard server and connect one pad only. On Windows run **python tools/probe.py PC_LAN_IP**, replacing PC_LAN_IP with the PC Wi-Fi IPv4 address. Use a trusted network. The receiver listens on UDP 48739 for 30 minutes.
+
+Open droidOSS Test, connect and wait 3 seconds. Press A ten times at one-second intervals. Switch to Aim, leave the right stick untouched and rotate the phone in short bursts with pauses. Read **tools/probe-status.txt**. A and G report estimated delays from Android event timestamps to matching XInput changes. Matching is approximate and excludes physical button travel, controller firmware and display latency. Check sample counts and clock uncertainty.
 # droidOSS • GameSir X5 Lite + Gyro
 
 Personal modifications to [kakashi812/droidOSS v0.2.0](https://github.com/kakashi812/droidOSS/tree/v0.2.0), under the original GPL-3.0 license. The upstream instructions follow below. Upstream APKs do not contain these changes.
