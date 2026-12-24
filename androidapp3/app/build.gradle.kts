@@ -22,8 +22,8 @@ android {
         applicationId = "io.github.kakashi812.droidoss.probe"
         minSdk = 26
         targetSdk = 36
-        versionCode = 4
-        versionName = "0.2.0-probe"
+        versionCode = 5
+        versionName = "0.3.0-test"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -97,5 +97,3 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
 }
-
-

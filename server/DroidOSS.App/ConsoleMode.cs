@@ -22,7 +22,7 @@ internal static class ConsoleMode
 
     public static async Task<int> RunAsync(bool demo)
     {
-        Console.WriteLine("droidOSS server");
+        Console.WriteLine("JoyWeave server");
         Console.WriteLine();
 
         ViGEmPadBackend backend;
@@ -223,7 +223,7 @@ internal static class ConsoleMode
     {
         Console.Error.WriteLine("Could not reach the ViGEmBus driver.");
         Console.Error.WriteLine();
-        Console.Error.WriteLine("droidOSS needs it to create virtual controllers. To install:");
+        Console.Error.WriteLine("JoyWeave needs it to create virtual controllers. To install:");
         Console.Error.WriteLine("  1. Download the installer from");
         Console.Error.WriteLine($"     {DriverHelp.DownloadUrl}");
         Console.Error.WriteLine("  2. Run it and accept the admin prompt.");

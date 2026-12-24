@@ -14,9 +14,11 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <StartupObject>DroidOSS.App.Program</StartupObject>
-    <Version>0.2.0</Version>
-    <Product>droidOSS</Product>
-    <AssemblyTitle>droidOSS Server</AssemblyTitle>
+    <AssemblyName>JoyWeave-Server-win-x64</AssemblyName>
+    <RootNamespace>DroidOSS.App</RootNamespace>
+    <Version>0.3.0</Version>
+    <Product>JoyWeave</Product>
+    <AssemblyTitle>JoyWeave Server</AssemblyTitle>
   </PropertyGroup>
 
 </Project>

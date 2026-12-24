@@ -140,7 +140,7 @@ object LayoutShare {
     fun decode(text: String): ImportResult {
         val trimmed = text.trim()
         if (trimmed.isEmpty()) return notALayout()
-        if (trimmed.length > MAX_INPUT_BYTES) return Invalid("This file is too big to be a droidOSS layout.")
+        if (trimmed.length > MAX_INPUT_BYTES) return Invalid("This file is too big to be a JoyWeave layout.")
 
         val jsonText = when {
             trimmed.startsWith(QR_PREFIX) -> unpackQr(trimmed.removePrefix(QR_PREFIX))
@@ -201,7 +201,7 @@ object LayoutShare {
     private fun validate(shared: SharedLayout): ImportResult {
         val elements = shared.elements
         if (elements.isEmpty()) return Invalid("This layout has no controls in it.")
-        if (elements.size > MAX_ELEMENTS) return Invalid("This layout has too many controls to be a droidOSS layout.")
+        if (elements.size > MAX_ELEMENTS) return Invalid("This layout has too many controls to be a JoyWeave layout.")
 
         val ids = mutableSetOf<String>()
         val cleaned = elements.map { element ->
@@ -237,8 +237,8 @@ object LayoutShare {
 
     private fun Invalid(message: String) = ImportResult.Invalid(message)
 
-    private fun notALayout() = Invalid("This isn't a droidOSS layout, or it is damaged.")
+    private fun notALayout() = Invalid("This isn't a JoyWeave layout, or it is damaged.")
 
     private fun tooNew() =
-        Invalid("This layout was made by a newer version of droidOSS. Update the app to import it.")
+        Invalid("This layout was made by a newer version of JoyWeave. Update the app to import it.")
 }

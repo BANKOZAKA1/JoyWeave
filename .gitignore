@@ -50,3 +50,5 @@ desktop.ini
 .DS_Store
 
 tools/probe-status.txt
+
+/androidapp3/.kotlin/
