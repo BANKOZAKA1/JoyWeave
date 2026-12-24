@@ -45,7 +45,7 @@ object LayoutTransfer {
         val send = Intent(Intent.ACTION_SEND).apply {
             type = MIME_TYPE
             putExtra(Intent.EXTRA_STREAM, uri)
-            putExtra(Intent.EXTRA_SUBJECT, "droidOSS layout: ${layout.name}")
+            putExtra(Intent.EXTRA_SUBJECT, "JoyWeave layout: ${layout.name}")
             // ClipData as well as the extra: some targets only honour a grant
             // attached this way.
             clipData = ClipData.newRawUri(layout.name, uri)
@@ -76,7 +76,7 @@ object LayoutTransfer {
             context.contentResolver.openInputStream(uri)?.use { input ->
                 val bytes = input.readNBytesCompat(LayoutShare.MAX_INPUT_BYTES + 1)
                 if (bytes.size > LayoutShare.MAX_INPUT_BYTES) {
-                    return ImportResult.Invalid("This file is too big to be a droidOSS layout.")
+                    return ImportResult.Invalid("This file is too big to be a JoyWeave layout.")
                 }
                 String(bytes, Charsets.UTF_8)
             }

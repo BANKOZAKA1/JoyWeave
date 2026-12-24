@@ -19,9 +19,9 @@ class Dual : Form {
  return p;
  }
  Dual(){
- Text="DualKeys  /  droidOSS"; ClientSize=new(580,370); BackColor=Color.FromArgb(17,24,39); ForeColor=Color.White; Font=new("Segoe UI",11); StartPosition=FormStartPosition.CenterScreen;
+ Text="JoyWeave DualKeys"; ClientSize=new(580,370); BackColor=Color.FromArgb(17,24,39); ForeColor=Color.White; Font=new("Segoe UI",11); StartPosition=FormStartPosition.CenterScreen;
  void Put(Label l,int y,string s){l.SetBounds(24,y,535,34);l.Text=s;Controls.Add(l);}
- Put(new Label{Font=new("Segoe UI",16,FontStyle.Bold)},18,"DualKeys    /    Local co-op");
+ Put(new Label{Font=new("Segoe UI",16,FontStyle.Bold)},18,"JoyWeave DualKeys");
  Put(new Label(),62,"Press F1 on keyboard 1, then F1 on keyboard 2.");
  for(int i=0;i<2;i++){status[i].ForeColor=Color.Aquamarine;Put(status[i],104+i*38,"");ShowPad(i);}
  Put(new Label(),190,"WASD   Left stick       HLYN   Right stick       Arrows   D-pad");

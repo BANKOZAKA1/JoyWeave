@@ -70,7 +70,7 @@ fun QrDialog(layout: ControllerLayout, payload: String, onDismiss: () -> Unit) {
                     QrCode(matrix)
                     Spacer(Modifier.height(12.dp))
                     Text(
-                        "On the other phone, open droidOSS and tap Scan QR under Layouts.",
+                        "On the other phone, open JoyWeave and tap Scan QR under Layouts.",
                         style = MaterialTheme.typography.bodySmall,
                         textAlign = TextAlign.Center,
                     )

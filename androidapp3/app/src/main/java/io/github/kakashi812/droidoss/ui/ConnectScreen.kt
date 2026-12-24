@@ -62,7 +62,7 @@ import io.github.kakashi812.droidoss.protocol.Protocol
 import io.github.kakashi812.droidoss.transport.ConnectionState
 import io.github.kakashi812.droidoss.transport.DiscoveredServer
 
-private const val REPO_URL = "https://github.com/kakashi812/droidOSS"
+private const val REPO_URL = "https://github.com/BANKOZAKA1/JoyWeave"
 
 /**
  * Everything before the pad: pick a server, connect, and manage layouts.
@@ -105,7 +105,7 @@ fun ConnectScreen(
     ) {
         Spacer(Modifier.height(32.dp))
         Text(
-            text = "droidOSS",
+            text = "JoyWeave",
             style = MaterialTheme.typography.displaySmall,
             fontWeight = FontWeight.Bold,
         )
@@ -291,7 +291,7 @@ private fun ServerList(
             if (servers.isEmpty()) {
                 Text(
                     text = if (scanning) {
-                        "Looking for droidOSS servers…"
+                        "Looking for JoyWeave servers…"
                     } else {
                         "None found yet — still looking. Check the " +
                             "server is running on your PC and both devices are on the " +
@@ -639,7 +639,7 @@ private fun Footer() {
         )
         Spacer(Modifier.height(2.dp))
         Text(
-            "github.com/kakashi812/droidOSS",
+            "github.com/BANKOZAKA1/JoyWeave",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier
@@ -726,7 +726,7 @@ private fun headline(state: ConnectionState): String = when (state) {
 
 private fun detail(state: ConnectionState): String? = when (state) {
     is ConnectionState.Idle ->
-        "Start the droidOSS server on your PC, then pick it above."
+        "Start the JoyWeave server on your PC, then pick it above."
 
     is ConnectionState.Connecting -> null
 
