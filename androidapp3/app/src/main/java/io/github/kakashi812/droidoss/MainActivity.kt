@@ -55,6 +55,26 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
+    private val physical by lazy {
+        PhysicalPad(requireNotNull(getSystemService(android.hardware.input.InputManager::class.java)))
+    }
+
+    override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean {
+        val link = transport
+        if (link != null && connectionState is ConnectionState.Connected && physical.key(event,link)) return true
+        return super.dispatchKeyEvent(event)
+    }
+
+    override fun dispatchGenericMotionEvent(event: android.view.MotionEvent): Boolean {
+        val link = transport
+        if (link != null && connectionState is ConnectionState.Connected && physical.move(event,link)) return true
+        return super.dispatchGenericMotionEvent(event)
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (!hasFocus) physical.clear()
+    }
 
     // Both are Compose state. `transport` in particular: the screen captures it,
     // so a plain field would leave the UI holding null after a connect, and it
@@ -271,6 +291,7 @@ class MainActivity : ComponentActivity() {
      * not a nicety. Harmless while editing or previewing (there is no transport).
      */
     override fun onPause() {
+        physical.manager.unregisterInputDeviceListener(physical)
         super.onPause()
         disconnect()
         scanJob?.cancel()
@@ -283,6 +304,7 @@ class MainActivity : ComponentActivity() {
      */
     override fun onResume() {
         super.onResume()
+        physical.manager.registerInputDeviceListener(physical,null)
         // Another MainActivity — opened from a shared file in another app's
         // task — may have changed the layouts while this one was away.
         refreshLayouts()
@@ -463,6 +485,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun disconnect() {
+        physical.clear()
         val existing = transport ?: return
         transport = null
 
@@ -482,3 +505,4 @@ class MainActivity : ComponentActivity() {
         const val FULL_MESSAGE = "You already have $MAX_LAYOUTS layouts. Delete one to make room."
     }
 }
+

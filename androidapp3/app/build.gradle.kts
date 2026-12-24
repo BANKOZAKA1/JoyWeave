@@ -19,11 +19,11 @@ android {
     }
 
     defaultConfig {
-        applicationId = "io.github.kakashi812.droidoss"
+        applicationId = "io.github.kakashi812.droidoss.gyro"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "0.2.0"
+        versionCode = 4
+        versionName = "0.2.0-gyro2-x5"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -97,3 +97,4 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
 }
+

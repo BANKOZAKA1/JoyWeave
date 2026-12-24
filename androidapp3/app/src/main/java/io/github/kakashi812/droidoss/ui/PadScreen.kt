@@ -21,6 +21,7 @@
 
 package io.github.kakashi812.droidoss.ui
 
+import androidx.compose.ui.Alignment
 import android.view.HapticFeedbackConstants
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -136,6 +137,7 @@ fun PadScreen(
         ) {
             for (p in placed) drawControl(p, pressed, knobs, labels)
         }
+        if (transport != null) GyroBar(transport, Modifier.align(Alignment.TopCenter))
     }
 }
 
@@ -341,3 +343,5 @@ private fun PadState.setTrigger(trigger: Trigger, value: Int) {
         Trigger.RIGHT -> rightTrigger = value
     }
 }
+
+

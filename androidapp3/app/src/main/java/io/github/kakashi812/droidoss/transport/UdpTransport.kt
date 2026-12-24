@@ -88,6 +88,14 @@ class UdpTransport(
      */
     private val state = PadState()
     private val stateLock = Any()
+    private val motion = MotionMix()
+    private val physical = ControllerMix()
+    internal fun controller(change: ControllerMix.() -> Unit) {
+        synchronized(stateLock) { physical.change() }
+    }
+    fun gyro(steer: Boolean, x: Short, y: Short) {
+        synchronized(stateLock) { motion.set(steer, x, y, System.nanoTime()) }
+    }
 
     @Volatile
     private var running = false
@@ -233,7 +241,8 @@ class UdpTransport(
 
         while (running) {
             val length = synchronized(stateLock) {
-                writer.writeInput(slot, ++sequence, state)
+                val combined = physical.combine(state)
+                motion.write(combined, System.nanoTime()) { writer.writeInput(slot, ++sequence, combined) }
             }
             outgoing.setData(writer.bytes, 0, length)
 
@@ -336,3 +345,6 @@ class UdpTransport(
         const val JOIN_TIMEOUT_MS = 50L
     }
 }
+
+
+
