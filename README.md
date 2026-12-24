@@ -1,24 +1,38 @@
 # JoyWeave Test
 
-Build the Android app on this branch using the commands below. Run the standard server and connect one pad only. On Windows run **python tools/probe.py PC_LAN_IP**, replacing PC_LAN_IP with the PC Wi-Fi IPv4 address. Use a trusted network. The receiver listens on UDP 48739 for 30 minutes.
+ใช้วัดว่า Android รับปุ่ม A หรืออ่านค่าไจโรแล้ว อีกกี่มิลลิวินาที Windows ถึงเห็นการเปลี่ยนแปลงผ่าน XInput
 
-Open JoyWeave Test, connect and wait 3 seconds. Press A ten times at one-second intervals. Switch to Aim, leave the right stick untouched and rotate the phone in short bursts with pauses. Read **tools/probe-status.txt**. A and G report estimated delays from Android event timestamps to matching XInput changes. Matching is approximate and excludes physical button travel, controller firmware and display latency. Check sample counts and clock uncertainty.
+ถ้าต้องการเล่นเกมอย่างเดียว ให้ใช้ [JoyWeave รุ่นปกติ](https://github.com/BANKOZAKA1/JoyWeave#readme)
 
-# JoyWeave • GameSir X5 Lite + Gyro
+## เริ่มจับเวลา
 
-Personal modifications to [kakashi812/droidOSS v0.2.0](https://github.com/kakashi812/droidOSS/tree/v0.2.0), under the original GPL-3.0 license.
+1. เปิด [JoyWeave Server](https://github.com/BANKOZAKA1/JoyWeave/releases/latest) บน Windows แล้วจด IPv4 ที่แสดงในหน้าต่างเซิร์ฟเวอร์
+2. จาก [รุ่นทดสอบ](https://github.com/BANKOZAKA1/JoyWeave/releases/tag/v0.3.0-test.1) ติดตั้ง `JoyWeave-Test.apk` บนมือถือ และดาวน์โหลด `probe.py` ลงคอม
+3. เปิด PowerShell ในโฟลเดอร์ที่เก็บ `probe.py` แล้วรันคำสั่งด้านล่าง เปลี่ยน IP ตัวอย่างเป็น IPv4 ของคอม ต้องติดตั้ง Python 3 ก่อน
 
-[Download JoyWeave](https://github.com/BANKOZAKA1/JoyWeave/releases/latest) · [Latency Test](https://github.com/BANKOZAKA1/JoyWeave/releases/tag/v0.3.0-test.1)
+```powershell
+python probe.py 192.168.1.20
+```
 
-## วิธีใช้รุ่นนี้
+ปิดแอป JoyWeave รุ่นปกติ เปิด **JoyWeave Test** แล้วเลือกคอมในเครือข่ายเดียวกัน ใช้จอยแค่ตัวเดียวระหว่างทดสอบ รอ 3 วินาทีให้มือถือกับคอมเทียบเวลากัน
 
-- **main** ใช้ GameSir X5 Lite โหมด Android เสียบมือถือ เปิดแอปแล้วเลือก PC ที่รันเซิร์ฟเวอร์ใน LAN ส่วนตัวเดียวกัน ปุ่มสัมผัสและจอยส่งรวมกันที่ 125 Hz แตะ Gyro Off เพื่อเลือก Steer หรือ Aim
-- **DualKeys** ใช้คีย์บอร์ดสองตัวบน Windows โดยตรง กด F1 บนแต่ละตัวแล้วใช้ F12 เพื่อรีเซ็ต ต้องมี ViGEmBus และ .NET Desktop Runtime 9
-- **[latency-test](https://github.com/BANKOZAKA1/JoyWeave/tree/latency-test)** เป็นแอปทดสอบแยกสำหรับจับเวลาปุ่ม A และ Gyro ร่วมกับตัวอ่าน XInput บน Windows
+- **ปุ่ม A** กดบนจอย 10 ครั้ง ห่างกันครั้งละประมาณ 1 วินาที
+- **ไจโร** เปิด Aim ปล่อยสติกขวาไว้ตรงกลาง หมุนมือถือเร็ว ๆ สั้น ๆ แล้วหยุดนิ่ง ทำซ้ำ 10 ครั้ง
 
-### Build on Windows
+## อ่านผล
 
-With Android SDK 37 and the Gradle wrapper, run the following from the repository root. DualKeys requires the .NET 9 SDK. Use .NET 10 SDK for the Windows server.
+เปิด `probe-status.txt` ข้างไฟล์ `probe.py` สคริปต์จะอัปเดตผลทุกวินาทีและหยุดเองหลัง 30 นาที ใช้ UDP พอร์ต 48739 บนเครือข่ายส่วนตัวที่ไว้ใจได้
+
+ดูบรรทัด `A` สำหรับปุ่มจอย และ `G` สำหรับไจโร ค่า `matched` บอกจำนวนครั้งที่จับคู่เหตุการณ์ได้ ส่วน `median` คือค่ามัธยฐานของเวลาที่วัดได้ หน่วยเป็นมิลลิวินาที
+
+ผลนี้เป็นค่าประมาณ การเทียบเวลาผ่าน Wi-Fi มีความคลาดเคลื่อน และช่วงที่วัดยังไม่รวมเวลาภายในจอยหรือเวลาที่เกมใช้วาดภาพขึ้นจอ
+
+ถ้ารันจากซอร์ส ใช้ `python tools/probe.py` ตามด้วย IPv4 ของคอม ผลจะอยู่ในโฟลเดอร์ `tools`
+
+<details>
+<summary>บิลด์จากซอร์สบน Windows</summary>
+
+ใช้ Android SDK 37 สำหรับแอปมือถือ, .NET 10 SDK สำหรับเซิร์ฟเวอร์ และ .NET 9 SDK สำหรับ DualKeys เปิด PowerShell ที่โฟลเดอร์หลักของโปรเจกต์ แล้วเลือกใช้คำสั่งตามส่วนที่ต้องการ
 
 ~~~powershell
 cd androidapp3
@@ -28,11 +42,8 @@ dotnet publish server/DroidOSS.App -c Release -r win-x64 --self-contained -p:Pub
 dotnet publish DualKeys/DualKeys.csproj -c Release -o dist/DualKeys
 ~~~
 
-The debug APK is in **androidapp3/app/build/outputs/apk/debug/**. Signing keys are local to the build machine. Use a trusted LAN because the UDP protocol has no authentication.
+ไฟล์ APK อยู่ใน `androidapp3/app/build/outputs/apk/debug/` ถ้าบิลด์ด้วยกุญแจคนละตัวกับรุ่นที่ติดตั้งไว้ Android จะไม่ยอมให้ติดตั้งทับ
 
-## Windows setup
+</details>
 
-Install [ViGEmBus](https://github.com/nefarius/ViGEmBus/releases) and run JoyWeave-Server-win-x64.exe. On the same trusted LAN, select the PC in JoyWeave. The server listens on UDP 27500 and discovery uses UDP 27501. Open Developer mode to check controller input.
-
-See the [protocol](docs/PROTOCOL.md) and [upstream documentation](https://github.com/kakashi812/droidOSS/tree/v0.2.0) for details about the original project.
-[Original guide and acknowledgements](UPSTREAM.md)
+พัฒนาต่อจาก [droidOSS v0.2.0](https://github.com/kakashi812/droidOSS/tree/v0.2.0) ของ kakashi812 ภายใต้ [GPL-3.0](LICENSE) ดู [คู่มือต้นฉบับและเครดิต](UPSTREAM.md) หรือ [รายละเอียดโปรโตคอล](docs/PROTOCOL.md)
